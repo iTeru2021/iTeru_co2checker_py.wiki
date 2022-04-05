@@ -23,21 +23,27 @@
 　<br><br>
 　　★CO2濃度が1000以上の場合は項番３の処理へ
 　<br><br>
-　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、前回のstatusを取得する。
+　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、
+　<br>
+　　　前回のstatusを取得する。
 　<br><br>
 　　b.取得したstatusが0の場合、何もしない。
 　<br><br>
 　　　★statusが1の場合、項番２－cの処理へ
 　<br><br>
 　　c.取得したstatusが1の場合、換気が完了した旨をslackに通知する。
-　<br><br>
+　<br>
 　　　またこの際、DynamoDBで管理しているstatusの値を0に更新する。
 　<br><br>
 　４．CO2濃度が1000以上の場合以下の処理を実行
 　<br><br>
-　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、前回のstatusを取得する。
+　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、
+　<br>
+　　　前回のstatusを取得する。
 　<br><br>
-　　b.取得したstatusが0の場合、換気するようslackに通知する。またこの祭、DynamoDBで管理しているstatusの値を1に更新する。
+　　b.取得したstatusが0の場合、換気するようslackに通知する。
+　<br>
+　　　またこの祭、DynamoDBで管理しているstatusの値を1に更新する。
 　<br><br>
 　　　★statusが1の場合、項番３－cの処理へ
 　<br><br>

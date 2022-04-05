@@ -4,7 +4,7 @@
 # *◆使用言語・バージョン*
 　Python 3.9
 
-# *◆処理内容*
+# *◆処理内容(メイン)*
 　１．センサーからDynamoDBへデータがINSERTされた場合のみ以降の処理を実行
 　<br><br>
 　　★MODIFYおよびDELETEの場合は処理終了
@@ -48,3 +48,32 @@
 　　　★statusが1の場合、項番４－cの処理へ
 　<br><br>
 　　c.取得したstatusが1の場合、何もしない。
+
+# *◆処理内容(サブ・slack通知する関数)*
+　引数：argStr(通知するメッセージ内容),url(各センサーごとのwebhookURL)
+　<br><br>
+　１．slack通知するユーザ名と引数argStrで取得した通知するメッセージ内容をsend_textに設定し、jsonに変換。
+　<br><br>
+　２．send_textの値を引数urlで指定されたurl宛にPOST送信。
+
+# *◆処理内容(サブ・各センサーごとのwebhookURLを取得する関数)*
+　引数：sensorid(センサーID)
+　<br><br>
+　１．センサーIDごとにwebhookURLを設定
+　<br><br>
+　　　※例えばセンサーIDがBCSL01の場合は、https://hooks.slack.com/services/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を指定
+
+# *◆その他参考URL*
+
+　・DynamoDBストリームをLambdaで処理した
+　　<br>
+　　https://qiita.com/segawa/items/5c6d418019e0ca931dff
+　　<br><br>
+　・Slack での Incoming Webhook の利用
+　　<br>
+　　https://slack.com/intl/ja-jp/help/articles/115005265063-Slack-%E3%81%A7%E3%81%AE-Incoming-Webhook-%E3%81%AE%E5%88%A9%E7%94%A8
+　　<br><br>
+　・SlackのWebhook URL取得手順
+　　<br>
+　　https://qiita.com/vmmhypervisor/items/18c99624a84df8b31008
+　　<br><br>

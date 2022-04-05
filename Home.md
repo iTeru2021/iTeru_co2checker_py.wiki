@@ -5,26 +5,38 @@
 　Python 3.9
 
 # *◆処理内容*
-　１．センサーからDynamoDBへデータがINSERTされた場合のみ以降の処理を実行　★MODIFYおよびDELETEの場合は処理終了
+　１．センサーからDynamoDBへデータがINSERTされた場合のみ以降の処理を実行
 　<br>
-　２．センサーから格納された値のうちdatatypeがCO2の場合のみ処理を実行　★datatypeがCO2以外の場合は処理終了
+　　★MODIFYおよびDELETEの場合は処理終了
+　<br>
+　２．センサーから格納された値のうちdatatypeがCO2の場合のみ処理を実行
+　<br>
+　　★datatypeがCO2以外の場合は処理終了
 　<br>
    ※当関数はDynamoDBでデータが格納されたのを受けて実行される。
 　<br>
    　DynamoDBへは人感センサーやドアセンサーのデータも格納されるため、datatypeでCO2センサーにより格納されたということを判定する。
 　<br>
-　３．CO2濃度が1000未満の場合以下の処理を実行　★CO2濃度が1000以上の場合は項番３の処理へ
+　３．CO2濃度が1000未満の場合以下の処理を実行
+　<br>
+　　★CO2濃度が1000以上の場合は項番３の処理へ
 　<br>
 　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、前回のstatusを取得する。
 　<br>
-　　b.取得したstatusが0の場合、何もしない。　★statusが1の場合、項番２－cの処理へ
+　　b.取得したstatusが0の場合、何もしない。
 　<br>
-　　c.取得したstatusが1の場合、換気が完了した旨をslackに通知する。またこの際、DynamoDBで管理しているstatusの値を0に更新する。
+　　　★statusが1の場合、項番２－cの処理へ
+　<br>
+　　c.取得したstatusが1の場合、換気が完了した旨をslackに通知する。
+　<br>
+　　　またこの際、DynamoDBで管理しているstatusの値を0に更新する。
 　<br>
 　４．CO2濃度が1000以上の場合以下の処理を実行
 　<br>
 　　a.DBに前回のCO2濃度を元にstatus(0：CO2濃度正常 or 1：CO2濃度異常)を持たせているため、前回のstatusを取得する。
 　<br>
-　　b.取得したstatusが0の場合、換気するようslackに通知する。またこの祭、DynamoDBで管理しているstatusの値を1に更新する。　★statusが1の場合、項番３－cの処理へ
+　　b.取得したstatusが0の場合、換気するようslackに通知する。またこの祭、DynamoDBで管理しているstatusの値を1に更新する。
+　<br>
+　　★statusが1の場合、項番３－cの処理へ
 　<br>
 　　c.取得したstatusが1の場合、何もしない。

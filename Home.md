@@ -5,9 +5,9 @@
 　Python 3.9
 
 # *◆処理内容(メイン)*
-　１．センサーからDynamoDBへデータがINSERTされた場合のみ以降の処理を実行
+　１．センサーからDynamoDBへレコードがINSERT(挿入)された場合のみ以降の処理を実行
 　<br><br>
-　　★MODIFYおよびDELETEの場合は処理終了
+　　★レコードのMODIFY(変更)およびDELETE(削除)の場合は処理終了
 　<br><br>
 　２．センサーから格納された値のうちdatatypeがCO2の場合のみ処理を実行
 　<br><br>
@@ -27,11 +27,13 @@
 　<br>
 　　　前回のstatusを取得する。
 　<br><br>
-　　b.取得したstatusが0の場合、何もしない。
+　　b.取得したstatusが0の場合、何もしない。(前回CO2濃度が正常、今回CO2濃度が正常のパターン)
 　<br><br>
 　　　★statusが1の場合、項番３－cの処理へ
 　<br><br>
-　　c.取得したstatusが1の場合、換気が完了した旨をslackに通知する。
+　　c.取得したstatusが1の場合、換気が完了した旨をslackに通知する。(前回CO2濃度が異常、今回CO2濃度が正常のパターン)
+　<br>
+　　　★slack通知の関数は『処理内容(サブ・slack通知する関数)』を参照。
 　<br>
 　　　またこの際、DynamoDBで管理しているstatusの値を0に更新する。
 　<br><br>
@@ -41,13 +43,15 @@
 　<br>
 　　　前回のstatusを取得する。
 　<br><br>
-　　b.取得したstatusが0の場合、換気するようslackに通知する。
+　　b.取得したstatusが0の場合、換気するようslackに通知する。(前回CO2濃度が正常、今回CO2濃度が異常のパターン)
+　<br>
+　　　★slack通知の関数は『処理内容(サブ・slack通知する関数)』を参照。
 　<br>
 　　　またこの祭、DynamoDBで管理しているstatusの値を1に更新する。
 　<br><br>
 　　　★statusが1の場合、項番４－cの処理へ
 　<br><br>
-　　c.取得したstatusが1の場合、何もしない。
+　　c.取得したstatusが1の場合、何もしない。(前回CO2濃度が異常、今回CO2濃度が異常のパターン)
 
 # *◆処理内容(サブ・slack通知する関数)*
 　引数：argStr(通知するメッセージ内容),url(各センサーごとのwebhookURL)
@@ -55,6 +59,7 @@
 　１．slack通知するユーザ名と引数argStrで取得した通知するメッセージ内容をsend_textに設定し、jsonに変換。
 　<br><br>
 　２．send_textの値を引数urlで指定されたurl宛にPOST送信。
+　<br>
 
 # *◆処理内容(サブ・各センサーごとのwebhookURLを取得する関数)*
 　引数：sensorid(センサーID)
